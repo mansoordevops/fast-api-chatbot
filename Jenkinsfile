@@ -99,12 +99,12 @@ pipeline {
                         git fetch origin ${MANIFEST_BRANCH}
                         git checkout -B ${MANIFEST_BRANCH} origin/${MANIFEST_BRANCH}
 
-                        sed -i '/name: fast-api-chatbot/{n;s|image:.*|          image: ${DOCKER_IMAGE}:${BUILD_NUMBER}|;}' k8s/Deployment.yaml
+                        sed -i '/name: fast-api-chatbot/{n;s|image:.*|          image: ${DOCKER_IMAGE}:${BUILD_NUMBER}|;}' k8s/deployment.yaml
 
                         git config user.name "mansoordevops"
                         git config user.email "muhammedmansoor.zoople@gmail.com"
 
-                        git add k8s/Deployment.yaml
+                        git add k8s/deployment.yaml
 
                         if ! git diff --cached --quiet; then
                             git commit -m "chore: update chatbot image to ${BUILD_NUMBER} [skip ci]"
