@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: fast-api-chatbot
-          image: mandevsecops/fast-api-chatbot:latest
+                    image: mandevsecops/fast-api-chatbot:2
           imagePullPolicy: Always
           ports:
             - containerPort: 8000
